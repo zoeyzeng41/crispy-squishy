@@ -18,24 +18,7 @@ export const GESTURE = {
   mapGainY: 2.8,
 };
 
-export const TOY = {
-  radius: 1,
-  scale: [1.18, 0.92, 1.1], // 圆鼓鼓的小面包形状
-  widthSegments: 112,
-  heightSegments: 80,
-  // 形变
-  compress: 0.46,     // 沿捏合轴的最大压缩比例
-  bulge: 0.4,        // 被挤出的鼓包
-  lateralSigma: 0.38, // 捏合影响范围（与捏合线的横向距离）
-  dentDepth: 0.1,    // 指尖处的小凹陷
-  // 每个顶点的弹簧
-  pressStiffness: 150,
-  releaseStiffness: 30, // 松开时更软 → 慢慢回弹
-  damping: 7.5,
-  releaseDamping: 4.2,  // 欠阻尼 → 轻微晃动
-  maxCracks: 8,
-  crackFadeSeconds: 14,
-};
+// 各款玩具的形变 / 弹簧 / 材质参数写在各自的文件里（src/toys/*.js 的 kernel / spring）。
 
 export const AUDIO = {
   masterVolume: 0.8,

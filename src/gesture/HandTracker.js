@@ -35,7 +35,7 @@ export class HandTracker {
     this.running = false;
     this.lastDetect = 0;
     this.lastVideoTime = -1;
-    this.onResult = null; // (landmarks|null, tMs) => void
+    this.onResult = null; // (hands[], tMs) => void
     this._raf = 0;
   }
 
@@ -58,7 +58,7 @@ export class HandTracker {
         vision.HandLandmarker.createFromOptions(fileset, {
           baseOptions: { modelAssetPath, delegate },
           runningMode: 'VIDEO',
-          numHands: 1,
+          numHands: 2, // 同时检测最多两只手
           minHandDetectionConfidence: 0.6,
           minHandPresenceConfidence: 0.55,
           minTrackingConfidence: 0.5,
@@ -143,8 +143,12 @@ export class HandTracker {
       this.stop();
       return;
     }
-    const lm = res?.landmarks?.[0] || null;
-    this.onResult?.(lm, now);
+    // 每只手：21 个关键点 + MediaPipe 给出的左右手判断
+    const hands = (res?.landmarks || []).map((lm, i) => {
+      const h = res.handedness?.[i]?.[0] || res.handednesses?.[i]?.[0];
+      return { landmarks: lm, label: h?.categoryName || null, score: h?.score ?? 0 };
+    });
+    this.onResult?.(hands, now);
   }
 
   /** 关闭摄像头：停止所有轨道并释放 video */

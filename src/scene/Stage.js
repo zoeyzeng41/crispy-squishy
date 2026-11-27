@@ -88,21 +88,24 @@ export class Stage {
     this.renderer.setSize(w, h, false);
     const cam = this.camera;
     cam.aspect = w / h;
-    // 手机竖屏时底部有控制面板：把玩具“居中”到面板上方的可见区域
-    const inset = Math.max(0, Math.min(h * 0.45, this.bottomInset?.() || 0));
-    const top = w < 720 ? 56 : 0;
+    // 界面遮挡的区域（手机底部面板、顶部玩具栏、桌面左侧玩具栏）：把玩具“居中”到剩余的可见区域
+    const inset = Math.max(0, Math.min(h * 0.5, this.bottomInset?.() || 0));
+    const top = Math.max(0, this.topInset?.() || 0);
+    const left = Math.max(0, this.leftInset?.() || 0);
     const tanH = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
-    const needH = 3.5, needW = 3.7;
+    const needH = 3.9, needW = 4.1;
     const dist = Math.max(
       (needH / 2 / tanH) * (h / Math.max(200, h - inset - top)),
-      needW / 2 / (tanH * cam.aspect),
+      (needW / 2 / (tanH * cam.aspect)) * (w / Math.max(200, w - left)),
     );
-    cam.position.set(0, dist * 0.2, dist);
+    // 稍微俯视，能看到蛋挞内馅、果冻顶面
+    cam.position.set(0, dist * 0.34, dist);
     cam.lookAt(this.lookAt);
-    const shift = (inset - top) / 2; // 正值：画面中心上移
-    if (Math.abs(shift) > 0.5) {
-      const full = h + 2 * Math.abs(shift);
-      cam.setViewOffset(w, full, 0, shift > 0 ? 2 * shift : 0, w, h);
+    const sy = (inset - top) / 2; // 正值：画面中心上移
+    const sx = left / 2; // 正值：画面中心右移
+    if (Math.abs(sy) > 0.5 || Math.abs(sx) > 0.5) {
+      const fullW = w + 2 * Math.abs(sx), fullH = h + 2 * Math.abs(sy);
+      cam.setViewOffset(fullW, fullH, sx > 0 ? 0 : 2 * Math.abs(sx), sy > 0 ? 2 * sy : 0, w, h);
     } else cam.clearViewOffset();
     cam.updateProjectionMatrix();
   }

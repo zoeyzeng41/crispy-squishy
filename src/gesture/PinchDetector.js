@@ -23,7 +23,7 @@ export class PinchDetector {
     this.engageCount = 0;
     this.releaseCount = 0;
     this.lastSeen = -Infinity;
-    this.state = { handPresent: false, pinching: false, strength: 0, ratio: 1, thumb: null, index: null };
+    this.state = { handPresent: false, pinching: false, strength: 0, ratio: 1, thumb: null, index: null, wrist: null, landmarks: null };
   }
 
   /** landmarks: 21 个归一化关键点（或 null）；返回当前状态 */
@@ -49,6 +49,8 @@ export class PinchDetector {
     // 画面镜像：x 取 1 - x，让屏幕上的方向和你的手一致
     s.thumb = { x: this.f.tx.filter(1 - t.x, tMs), y: this.f.ty.filter(t.y, tMs) };
     s.index = { x: this.f.ix.filter(1 - i.x, tMs), y: this.f.iy.filter(i.y, tMs) };
+    s.wrist = { x: 1 - landmarks[WRIST].x, y: landmarks[WRIST].y };
+    s.landmarks = landmarks; // 原始关键点，仅用于本地预览叠加显示
     s.handPresent = true;
     s.ratio = ratio;
 

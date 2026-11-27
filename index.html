@@ -23,7 +23,17 @@
       <span class="dot"></span><span class="text">准备就绪</span>
     </div>
 
+    <div id="hands" class="hands" hidden aria-live="polite">
+      <span id="handsCount" class="hands-count">识别到 0/2 只手</span>
+      <div class="hand" data-side="left" data-state="none"><span class="hand-name">左手</span><span class="hand-state">未识别</span><i class="hand-bar"><b></b></i></div>
+      <div class="hand" data-side="right" data-state="none"><span class="hand-name">右手</span><span class="hand-state">未识别</span><i class="hand-bar"><b></b></i></div>
+    </div>
+
     <div id="soundHint" class="sound-hint" role="button" tabindex="0">🔈 轻点任意处开启声音</div>
+
+    <nav id="toyBar" class="toy-bar" role="radiogroup" aria-label="选择捏捏玩具"></nav>
+
+    <div id="toyState" class="toy-state" hidden></div>
 
     <div class="meter" aria-hidden="true">
       <span class="meter-label">力度</span>
@@ -31,7 +41,8 @@
     </div>
 
     <div id="preview" class="preview" hidden>
-      <div class="preview-badge">仅本地预览</div>
+      <canvas id="previewOverlay" class="preview-overlay"></canvas>
+      <div class="preview-badge">仅本地预览 · 已镜像</div>
     </div>
 
     <section class="panel" aria-label="控制面板">
@@ -48,7 +59,8 @@
         <button id="resetBtn" class="btn">↺ 重新开始</button>
         <label class="slider"><span>灵敏度</span><input id="sens" type="range" min="0.5" max="1.6" step="0.05" value="1" /></label>
       </div>
-      <p class="hint" id="hint">没有摄像头也能玩：<b>按住</b>玩具捏，按越久越用力；手机上<b>双指捏合</b>更带劲；键盘按住<b>空格</b>也行。</p>
+      <p class="toy-tip" id="toyTip"></p>
+      <p class="hint" id="hint">📷 一只手：拇指+食指捏；两只手：两边一起捏，双手往中间靠更用力。<br />没有摄像头：<b>按住</b>玩具捏（越久越用力），手机<b>双指捏合</b>，或按住<b>空格</b>。</p>
     </section>
 
     <div id="toasts" class="toasts" aria-live="assertive"></div>
@@ -57,7 +69,7 @@
       <h2>开启摄像头玩手势捏捏</h2>
       <ol>
         <li>点击“允许并开启”后，浏览器会弹出摄像头权限请求，请选择<b>允许</b>。</li>
-        <li>把手放在镜头前，用<b>拇指和食指</b>做捏合动作，捏得越紧变形越大。</li>
+        <li>把一只或两只手放在镜头前，用<b>拇指和食指</b>做捏合动作，捏得越紧变形越大；两只手可以从两边一起挤。</li>
         <li>画面<b>只在本地浏览器</b>里处理，不会上传或保存；默认不显示画面，随时可以关闭。</li>
       </ol>
       <p class="small">首次使用需要加载约 8MB 的手势识别模型。</p>
